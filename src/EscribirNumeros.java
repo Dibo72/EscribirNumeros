@@ -1,15 +1,34 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
+public class EscribirNumeros {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
-
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        escribir();
+        mostrar();
+    }
+    public static void escribir() {
+        try(BufferedWriter escritor = new BufferedWriter(new FileWriter("Numeros.txt"))){
+            int i=1;
+            while(i<=10){
+                //se usa el value of ya que solo se puede escribir String, por lo que pasamos de entero a String
+                escritor.write(String.valueOf(i));
+                escritor.newLine();
+                i++;
+            }
+        }catch (Exception e){
+            System.out.println("Error");
+        }
+    }
+    public static void mostrar(){
+        try(BufferedReader lector = new BufferedReader(new FileReader("Numeros.txt"))){
+            String linea;
+            while ((linea = lector.readLine()) != null){
+                System.out.println(linea);
+            }
+            lector.readLine();
+        }catch (Exception e){
+            System.out.println("Error");
         }
     }
 }
